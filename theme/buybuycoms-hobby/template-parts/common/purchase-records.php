@@ -16,6 +16,7 @@ $all_post_ids    = isset( $args['all_post_ids'] ) && is_array( $args['all_post_i
 $filter_term_ids_by_post_id = isset( $args['filter_term_ids_by_post_id'] ) && is_array( $args['filter_term_ids_by_post_id'] ) ? $args['filter_term_ids_by_post_id'] : array();
 $default_filter_id = isset( $args['default_filter_id'] ) ? absint( $args['default_filter_id'] ) : 0;
 $card_title_tag    = isset( $args['card_title_tag'] ) && 'p' === $args['card_title_tag'] ? 'p' : 'h3';
+$random_order      = ! empty( $args['random_order'] );
 $grid_classes      = array( 'hb__p-cases-grid' );
 
 if ( ! empty( $args['grid_class'] ) && is_string( $args['grid_class'] ) ) {
@@ -42,6 +43,11 @@ $purchase_record_query_args = array(
 	'no_found_rows'       => true,
 );
 $purchase_record_genre_ids  = array();
+
+if ( $random_order ) {
+	$purchase_record_query_args['orderby'] = 'rand';
+	unset( $purchase_record_query_args['order'] );
+}
 
 if ( $post_ids ) {
 	$purchase_record_query_args['post__in']       = $post_ids;

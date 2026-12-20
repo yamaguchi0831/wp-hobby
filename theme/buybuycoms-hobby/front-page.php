@@ -193,7 +193,15 @@
                         </p>
                     </header>
 
-                    <?php get_template_part( 'template-parts/common/purchase-records' ); ?>
+                    <?php
+                    get_template_part(
+                        'template-parts/common/purchase-records',
+                        null,
+                        array(
+                            'random_order' => true,
+                        )
+                    );
+                    ?>
                 </div>
             </section>
             <!-- ============================== 05. RECOMMENDED FOR ============================== -->

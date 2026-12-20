@@ -162,7 +162,15 @@ if ( is_string( $genre_faq_json ) && '' !== trim( $genre_faq_json ) ) {
           <div class="hb-item-genre__p-section-head">
             <h2 class="hb-item-genre__p-section-title">買取価格実績</h2>
           </div>
-          <?php get_template_part( 'template-parts/common/purchase-records' ); ?>
+          <?php
+          get_template_part(
+            'template-parts/common/purchase-records',
+            null,
+            array(
+              'random_order' => true,
+            )
+          );
+          ?>
         </div>
       </section>
 
